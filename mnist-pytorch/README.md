@@ -1,13 +1,7 @@
----
-tags: [project, pytorch, cuda, DEV]
-created: 2026-06-26
-updated: 2026-06-26
----
-
 # MNIST PyTorch From Scratch
 
-이 프로젝트는 NumPy 기준 구현을 바탕으로 MNIST 분류기를 PyTorch로 재구현하는 시리즈의 두 번째 단계이다.
-NumPy/CuPy → **PyTorch** → TensorFlow → JAX 순서로 이어지는 framework 비교 시리즈에 속한다.
+PyTorch로 MNIST 분류기를 구현한다.
+`nn.Module`, autograd, `torch.optim`을 사용하여 딥러닝 프레임워크의 표준적인 구현 방식을 따른다.
 
 ## 1. task / model_type
 
@@ -20,25 +14,25 @@ NumPy/CuPy → **PyTorch** → TensorFlow → JAX 순서로 이어지는 framewo
 
 ```text
 src/
+├── core/
+│   ├── common.py
+│   ├── evaluator.py
+│   ├── factory.py
+│   ├── predictor.py
+│   ├── trainer.py
+│   └── visualizer.py
+├── data/
+│   ├── dataloader.py
+│   ├── dataset.py
+│   ├── mnist.py
+│   └── transforms.py
+├── models/
+│   ├── cnn.py
+│   ├── metrics.py
+│   └── mlp.py
 ├── utils/
 │   ├── helpers.py
 │   └── io.py
-├── data/
-│   ├── mnist.py
-│   ├── dataset.py
-│   ├── dataloader.py
-│   └── transforms.py
-├── models/
-│   ├── mlp.py
-│   ├── cnn.py
-│   └── metrics.py
-├── core/
-│   ├── common.py
-│   ├── factory.py
-│   ├── trainer.py
-│   ├── evaluator.py
-│   ├── predictor.py
-│   └── visualizer.py
 └── wrappers/
     ├── base_wrapper.py
     ├── binary_classifier.py
@@ -47,22 +41,22 @@ src/
 
 scripts/
 ├── config.py
-├── train.py
 ├── evaluate.py
 ├── predict.py
+├── train.py
 └── visualize.py
 
 experiments/
 └── run.py
 
 notebooks/
-├── multiclass/
 ├── binary/
+├── multiclass/
 └── regression/
 
 outputs/
-├── multiclass/
 ├── binary/
+├── multiclass/
 └── regression/
 ```
 

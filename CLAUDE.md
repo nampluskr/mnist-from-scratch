@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-이 파일은 `numpy`와 `pytorch` 두 프로젝트를
+이 파일은 `mnist-numpy`와 `mnist-pytorch` 두 프로젝트를
 동기화하며 작업할 때 따르는 공통 지침이다.
 각 프로젝트의 구현 세부 규칙은 해당 프로젝트 폴더 안의 `CLAUDE.md`를 따른다.
 
@@ -10,8 +10,8 @@
 
 | 프로젝트 폴더 | 프레임워크 | conda 환경 |
 |---|---|---|
-| `numpy` | NumPy / CuPy | `numpy_py311`, `cupy_py311_cuda118` |
-| `pytorch` | PyTorch | `torch_py311_cuda118` |
+| `mnist-numpy` | NumPy / CuPy | `numpy_py311`, `cupy_py311_cuda118` |
+| `mnist-pytorch` | PyTorch | `torch_py311_cuda118` |
 
 ## 2. 동기화 원칙
 
@@ -28,30 +28,30 @@
 
 ```text
 src/
-├── utils/
-│   ├── helpers.py
-│   └── io.py
+├── core/
+│   ├── common.py
+│   ├── evaluator.py
+│   ├── factory.py
+│   ├── predictor.py
+│   ├── trainer.py
+│   └── visualizer.py
 ├── data/
-│   ├── mnist.py
-│   ├── dataset.py
 │   ├── dataloader.py
+│   ├── dataset.py
+│   ├── mnist.py
 │   └── transforms.py
+├── models/
+│   ├── cnn.py
+│   ├── losses.py	(numpy only)
+│   ├── metrics.py
+│   ├── mlp.py
+│   └── optimizers.py	(numpy only)
 ├── nn/			(numpy only)
 │   ├── functional.py
 │   └── modules.py
-├── models/
-│   ├── mlp.py
-│   ├── cnn.py
-│   ├── losses.py	(numpy only)
-│   ├── optimizers.py	(numpy only)
-│   └── metrics.py
-├── core/
-│   ├── common.py
-│   ├── factory.py
-│   ├── trainer.py
-│   ├── evaluator.py
-│   ├── predictor.py
-│   └── visualizer.py
+├── utils/
+│   ├── helpers.py
+│   └── io.py
 └── wrappers/
     ├── base_wrapper.py
     ├── binary_classifier.py
@@ -60,28 +60,28 @@ src/
 
 scripts/
 ├── config.py
-├── train.py
 ├── evaluate.py
 ├── predict.py
+├── train.py
 └── visualize.py
 
 experiments/
 └── run.py
 
 notebooks/
-├── multiclass/
 ├── binary/
+├── multiclass/
 └── regression/
 
 outputs/
-├── multiclass/
 ├── binary/
+├── multiclass/
 └── regression/
 ```
 
 ## 4. numpy 전용 파일
 
-numpy 프로젝트에만 존재하는 파일이다. pytorch 프로젝트에는 해당 파일이 없다.
+mnist-numpy 프로젝트에만 존재하는 파일이다. mnist-pytorch 프로젝트에는 해당 파일이 없다.
 
 | 파일 | 이유 |
 |---|---|
@@ -96,12 +96,14 @@ numpy 프로젝트에만 존재하는 파일이다. pytorch 프로젝트에는 �
 - 공통 파일을 한쪽에 추가하면 반드시 다른 쪽에도 대응 파일을 추가한다.
 - 공개 인터페이스(함수 시그니처, 클래스 API)를 변경하면 양쪽에 동시에 반영한다.
 - `scripts/` CLI 인수와 동작이 달라지면 양쪽을 함께 수정한다.
-- numpy 전용 파일(`src/nn/`, `src/models/losses.py`, `src/models/optimizers.py`)은 pytorch에 추가하지 않는다.
+- numpy 전용 파일(`src/nn/`, `src/models/losses.py`, `src/models/optimizers.py`)은 mnist-pytorch에 추가하지 않는다.
 
 ## 6. 문서 및 코드 작성 규칙
 
 - 마크다운 문서와 코드 파일에 em dash, 유니코드 화살표(→, ← 등), 이모지를 사용하지 않는다.
 - 키보드에서 직접 입력 가능한 ASCII 문자만 사용한다. 화살표는 -> 또는 => 를 사용한다.
+- 단, 폴더 구조 트리에서는 ├, ─, │, └ 문자를 사용한다.
+- 폴더 구조와 파일 리스트는 탐색기와 동일한 형태/순서를 유지한다: 폴더 알파벳순 -> 파일 알파벳순.
 
 ## 7. 레거시 참조 코드
 

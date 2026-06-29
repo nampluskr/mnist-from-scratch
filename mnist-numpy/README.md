@@ -1,13 +1,7 @@
----
-tags: [project, numpy, cuda, DEV]
-created: 2026-06-26
-updated: 2026-06-26
----
-
 # MNIST NumPy From Scratch
 
-이 프로젝트는 NumPy와 CuPy만으로 MNIST 분류기를 구현하는 시리즈의 첫 번째 단계이다.
-**NumPy/CuPy** → PyTorch → TensorFlow → JAX 순서로 이어지는 framework 비교 시리즈에 속한다.
+NumPy와 CuPy만으로 MNIST 분류기를 구현한다.
+activations, layers, losses, optimizers를 모두 수동으로 구현하여 딥러닝 연산의 내부 동작을 확인하는 것이 목적이다.
 
 ## 1. task / model_type
 
@@ -20,30 +14,30 @@ updated: 2026-06-26
 
 ```text
 src/
+├── core/
+│   ├── common.py
+│   ├── evaluator.py
+│   ├── factory.py
+│   ├── predictor.py
+│   ├── trainer.py
+│   └── visualizer.py
+├── data/
+│   ├── dataloader.py
+│   ├── dataset.py
+│   ├── mnist.py
+│   └── transforms.py
+├── models/
+│   ├── cnn.py
+│   ├── losses.py              <- numpy only
+│   ├── metrics.py
+│   ├── mlp.py
+│   └── optimizers.py          <- numpy only
+├── nn/                        <- numpy only
+│   ├── functional.py
+│   └── modules.py
 ├── utils/
 │   ├── helpers.py
 │   └── io.py
-├── data/
-│   ├── mnist.py
-│   ├── dataset.py
-│   ├── dataloader.py
-│   └── transforms.py
-├── nn/                        <- numpy 전용
-│   ├── functional.py
-│   └── modules.py
-├── models/
-│   ├── mlp.py
-│   ├── cnn.py
-│   ├── losses.py              <- numpy 전용
-│   ├── optimizers.py          <- numpy 전용
-│   └── metrics.py
-├── core/
-│   ├── common.py
-│   ├── factory.py
-│   ├── trainer.py
-│   ├── evaluator.py
-│   ├── predictor.py
-│   └── visualizer.py
 └── wrappers/
     ├── base_wrapper.py
     ├── binary_classifier.py
@@ -52,22 +46,22 @@ src/
 
 scripts/
 ├── config.py
-├── train.py
 ├── evaluate.py
 ├── predict.py
+├── train.py
 └── visualize.py
 
 experiments/
 └── run.py
 
 notebooks/
-├── multiclass/
 ├── binary/
+├── multiclass/
 └── regression/
 
 outputs/
-├── multiclass/
 ├── binary/
+├── multiclass/
 └── regression/
 ```
 

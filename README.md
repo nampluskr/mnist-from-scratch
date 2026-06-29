@@ -7,8 +7,8 @@ NumPy와 PyTorch로 MNIST 분류기를 구현하는 비교 시리즈이다.
 
 | 프로젝트 폴더 | 프레임워크 | conda 환경 |
 |---|---|---|
-| `numpy` | NumPy / CuPy | `numpy_py311`, `cupy_py311_cuda118` |
-| `pytorch` | PyTorch | `torch_py311_cuda118` |
+| `mnist-numpy` | NumPy / CuPy | `numpy_py311`, `cupy_py311_cuda118` |
+| `mnist-pytorch` | PyTorch | `torch_py311_cuda118` |
 
 | 인자 | 허용 값 |
 |---|---|
@@ -19,29 +19,29 @@ NumPy와 PyTorch로 MNIST 분류기를 구현하는 비교 시리즈이다.
 
 ```text
 {project}/
-+-- experiments/
-|   +-- run.py
-+-- notebooks/
-|   +-- binary/
-|   +-- multiclass/
-|   +-- regression/
-+-- outputs/
-|   +-- binary/
-|   +-- multiclass/
-|   +-- regression/
-+-- scripts/
-|   +-- config.py
-|   +-- train.py
-|   +-- evaluate.py
-|   +-- predict.py
-|   +-- visualize.py
-+-- src/
-    +-- core/
-    +-- data/
-    +-- models/
-    +-- nn/			(numpy only)
-    +-- utils/
-    +-- wrappers/
+├── experiments/
+│   └── run.py
+├── notebooks/
+│   ├── binary/
+│   ├── multiclass/
+│   └── regression/
+├── outputs/
+│   ├── binary/
+│   ├── multiclass/
+│   └── regression/
+├── scripts/
+│   ├── config.py
+│   ├── train.py
+│   ├── evaluate.py
+│   ├── predict.py
+│   └── visualize.py
+└── src/
+    ├── core/
+    ├── data/
+    ├── models/
+    ├── nn/			(numpy only)
+    ├── utils/
+    └── wrappers/
 ```
 
 | 폴더 | 역할 |
@@ -61,35 +61,35 @@ NumPy와 PyTorch로 MNIST 분류기를 구현하는 비교 시리즈이다.
 
 ```text
 src/
-+-- utils/
-|   +-- helpers.py
-|   +-- io.py
-+-- data/
-|   +-- dataloader.py
-|   +-- dataset.py
-|   +-- mnist.py
-|   +-- transforms.py
-+-- nn/			(numpy only)
-|   +-- functional.py
-|   +-- modules.py
-+-- models/
-|   +-- cnn.py
-|   +-- losses.py	(numpy only)
-|   +-- metrics.py
-|   +-- mlp.py
-|   +-- optimizers.py	(numpy only)
-+-- wrappers/
-|   +-- base_wrapper.py
-|   +-- binary_classifier.py
-|   +-- multiclass_classifier.py
-|   +-- regressor.py
-+-- core/
-    +-- common.py
-    +-- evaluator.py
-    +-- factory.py
-    +-- predictor.py
-    +-- trainer.py
-    +-- visualizer.py
+├── core/
+│   ├── common.py
+│   ├── evaluator.py
+│   ├── factory.py
+│   ├── predictor.py
+│   ├── trainer.py
+│   └── visualizer.py
+├── data/
+│   ├── dataloader.py
+│   ├── dataset.py
+│   ├── mnist.py
+│   └── transforms.py
+├── models/
+│   ├── cnn.py
+│   ├── losses.py	(numpy only)
+│   ├── metrics.py
+│   ├── mlp.py
+│   └── optimizers.py	(numpy only)
+├── nn/			(numpy only)
+│   ├── functional.py
+│   └── modules.py
+├── utils/
+│   ├── helpers.py
+│   └── io.py
+└── wrappers/
+    ├── base_wrapper.py
+    ├── binary_classifier.py
+    ├── multiclass_classifier.py
+    └── regressor.py
 ```
 
 ### 3.1 `src/utils`
@@ -404,11 +404,11 @@ class Visualizer:
 
 ```text
 scripts/
-+-- config.py
-+-- evaluate.py
-+-- predict.py
-+-- train.py
-+-- visualize.py
+├── config.py
+├── evaluate.py
+├── predict.py
+├── train.py
+└── visualize.py
 ```
 
 네 스크립트는 두 프로젝트에서 동일한 인수와 동작을 제공한다.
@@ -494,7 +494,7 @@ python scripts/visualize.py --task multiclass --model_type mlp --checkpoint outp
 
 ```text
 experiments/
-+-- run.py
+└── run.py
 ```
 
 `CONFIGS` 리스트에 정의된 설정을 순서대로 `scripts/` 를 subprocess 로 호출하여 일괄 실행한다.
