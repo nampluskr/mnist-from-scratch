@@ -2,10 +2,13 @@
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from config import SETTINGS, get_checkpoint, parse_args
-from src.utils.helpers import set_seed
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from config import parse_args, get_experiment
+from src.utils.helpers import set_seed, plot_history
 from src.utils import io
 from src.core.factory import get_dataloader, get_wrapper
 from src.core.trainer import Trainer
@@ -13,33 +16,25 @@ from src.core.trainer import Trainer
 
 def main():
     args = parse_args()
-    seed = SETTINGS["seed"]
-    data_dir = SETTINGS["data_dir"]
+    exp_name = get_experiment(vars(args))
+    output_dir = os.path.join(args.output_dir, args.task, exp_name)
+    checkpoint = os.path.join(output_dir, "model.npz")
 
-    set_seed(seed)
-
-    output_dir = None
-    if args.save:
-        if args.checkpoint is None:
-            args.checkpoint = get_checkpoint(vars(args))
-        output_dir = args.output_dir or os.path.dirname(args.checkpoint)
-        os.makedirs(output_dir, exist_ok=True)
+    set_seed(args.seed)
+    train_loader = get_dataloader("train", args.task, args.model_type,
+                                  args.data_dir, batch_size=args.batch_size, seed=args.seed)
+    valid_loader = get_dataloader("test", args.task, args.model_type,
+                                  args.data_dir, batch_size=args.batch_size)
 
     wrapper = get_wrapper(args.task, args.model_type, device=args.device)
-    if args.save and args.checkpoint and os.path.exists(args.checkpoint):
-        io.load_model(wrapper.model, args.checkpoint)
-
-    train_loader = get_dataloader("train", args.task, args.model_type,
-                                  data_dir, batch_size=args.batch_size, seed=seed)
-    valid_loader = get_dataloader("test", args.task, args.model_type,
-                                  data_dir, batch_size=args.batch_size, seed=seed)
-
     trainer = Trainer(wrapper, output_dir=output_dir)
     history = trainer.fit(train_loader, valid_loader, max_epochs=args.max_epochs)
 
     if args.save:
-        io.save_model(wrapper.model, args.checkpoint)
+        io.save_model(wrapper.model, checkpoint)
         trainer.save(history)
+    else:
+        plot_history(history)
 
 
 if __name__ == "__main__":

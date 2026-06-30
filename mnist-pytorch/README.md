@@ -60,7 +60,7 @@ outputs/
 └── regression/
 ```
 
-## 2. 전제 조건
+## 3. 전제 조건
 
 이 문서는 다음 환경이 갖추어진 상태를 전제로 한다.
 
@@ -191,7 +191,7 @@ python scripts/evaluate.py [--task TASK] [--model_type MODEL_TYPE]
 |---|---|---|
 | `--task` | `multiclass` | `multiclass`, `binary`, `regression` |
 | `--model_type` | `mlp` | `mlp`, `cnn` |
-| `--batch_size` | `64` | 배치 크기 |
+| `--batch_size` | `32` | 배치 크기 |
 | `--checkpoint` | 자동 생성 | 모델 가중치 경로. 미지정 시 `outputs/{task}/{exp}/model.pth` |
 | `--output_dir` | checkpoint 폴더 | 결과 저장 디렉터리 |
 | `--save` | `False` | 지정 시 `result.json` 저장 |

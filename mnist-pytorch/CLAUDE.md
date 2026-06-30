@@ -83,6 +83,6 @@ outputs/
 
 ### 저장 포맷
 
-- 모델 파라미터: `.pt`
+- 모델 파라미터: `.pth`
 - `src/utils/io.py`의 `save_model`, `load_model`을 통해서만 저장·로드한다.
 

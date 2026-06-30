@@ -7,7 +7,12 @@ class BaseWrapper:
     """Task-agnostic training and evaluation wrapper."""
 
     def __init__(self, model, optimizer=None, device=None):
-        self.device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if device in ("gpu", "cuda"):
+            self.device = torch.device("cuda")
+        elif device == "cpu":
+            self.device = torch.device("cpu")
+        else:
+            self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.model = model.to(self.device)
         self.optimizer = optimizer
         self.loss_fn = None

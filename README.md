@@ -417,12 +417,17 @@ scripts/
 ### 4.1 `config.py`
 
 ```python
-SETTINGS = {
+DEFAULTS = {
     "data_dir": "/mnt/d/datasets/mnist",
+    "output_dir": "outputs",
     "seed": 42,
+    "num_samples": 128,
+    "task": "multiclass",
+    "model_type": "mlp",
+    "batch_size": 32,
+    "max_epochs": 10,
 }
 def get_experiment(cfg): ...  # task_modeltype_bsN_epM 형식
-def get_checkpoint(cfg): ...  # outputs/{task}/{exp_name}/model.pth (또는 .npz)
 def parse_args(): ...         # 모든 스크립트가 공유하는 ArgumentParser
 ```
 
@@ -432,33 +437,33 @@ def parse_args(): ...         # 모든 스크립트가 공유하는 ArgumentPars
 |---|---|---|---|
 | `--task` | str | `multiclass` | `multiclass`, `binary`, `regression` |
 | `--model_type` | str | `mlp` | `mlp`, `cnn` |
-| `--device` | str | `None` | `None`/`cpu` = CPU, `cuda` = GPU |
-| `--batch_size` | int | `64` | 배치 크기 |
+| `--device` | str | `None` | 생략 시 자동선택, `cpu` = CPU 강제, `gpu` = GPU 강제 |
+| `--batch_size` | int | `32` | 배치 크기 |
 | `--max_epochs` | int | `10` | 학습 에폭 수 |
 | `--save` | flag | `False` | 결과 저장 여부 |
 | `--visualize` | flag | `False` | 시각화 실행 여부 |
-| `--n_samples` | int | `16` | 시각화 샘플 수 (배치 크기) |
+| `--num_samples` | int | `128` | 시각화 샘플 수 |
 | `--checkpoint` | str | `None` | 체크포인트 경로 (None 이면 자동 계산) |
 | `--output_dir` | str | `None` | 결과 저장 경로 |
 
-> `data_dir`, `seed` 는 CLI 인수가 아닌 SETTINGS 에서 직접 읽는다.
+> `data_dir`, `seed` 는 CLI 인수가 아닌 DEFAULTS 에서 직접 읽는다.
 
 ### 4.3 `train.py`
 
 ```python
-def main(): ...   # checkpoint=None 이면 get_checkpoint(args) 로 자동 계산 + makedirs
+def main(): ...   # checkpoint 경로는 output_dir/{task}/{exp_name}/model.* 로 자동 계산
 ```
 
 ```
 python scripts/train.py
 python scripts/train.py --task multiclass --model_type mlp --max_epochs 10
-python scripts/train.py --task multiclass --model_type mlp --checkpoint outputs/multiclass/mlp.npz
+python scripts/train.py --task multiclass --model_type mlp --save
 ```
 
 ### 4.4 `evaluate.py`
 
 ```python
-def main(): ...   # checkpoint=None 이면 get_checkpoint(args) 로 자동 계산
+def main(): ...   # checkpoint=None 이면 output_dir/{task}/{exp_name}/model.* 로 자동 계산
 ```
 
 ```
@@ -469,7 +474,7 @@ python scripts/evaluate.py --task multiclass --model_type mlp --checkpoint outpu
 ### 4.5 `predict.py`
 
 ```python
-def main(): ...   # checkpoint=None 이면 get_checkpoint(args) 로 자동 계산
+def main(): ...   # checkpoint=None 이면 output_dir/{task}/{exp_name}/model.* 로 자동 계산
 ```
 
 ```
@@ -480,12 +485,12 @@ python scripts/predict.py --task multiclass --model_type mlp --checkpoint output
 ### 4.6 `visualize.py`
 
 ```python
-def main(): ...   # checkpoint=None 이면 get_checkpoint(args) 로 자동 계산
+def main(): ...   # checkpoint=None 이면 output_dir/{task}/{exp_name}/model.* 로 자동 계산
 ```
 
 ```
 python scripts/visualize.py
-python scripts/visualize.py --task multiclass --model_type mlp --n_samples 16
+python scripts/visualize.py --task multiclass --model_type mlp --num_samples 128
 python scripts/visualize.py --task multiclass --model_type mlp --save
 python scripts/visualize.py --task multiclass --model_type mlp --checkpoint outputs/multiclass/mlp.npz --save
 ```
@@ -505,8 +510,8 @@ checkpoint 경로 계산과 출력 폴더 생성은 `scripts/train.py` 가 담�
 
 ```python
 # scripts/config.py
-get_experiment(cfg)  # -> "multiclass_mlp_bs64_ep10"
-get_checkpoint(cfg)  # -> "outputs/multiclass/multiclass_mlp_bs64_ep10/model.pth"
+get_experiment(cfg)  # -> "multiclass_mlp_bs32_ep10"
+# checkpoint: output_dir/{task}/{exp_name}/model.pth (pytorch) 또는 model.npz (numpy)
 ```
 
 ### `run.py`

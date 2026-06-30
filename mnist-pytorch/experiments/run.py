@@ -4,7 +4,11 @@ import argparse
 import os
 import subprocess
 import sys
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 from scripts.config import get_experiment
 
 MODES = ["train", "evaluate", "predict", "visualize"]
@@ -24,10 +28,10 @@ def run(mode, configs):
                 [sys.executable, script,
                  "--task", cfg["task"],
                  "--model_type", cfg["model_type"],
-                 "--device", cfg.get("device", "cpu"),
                  "--batch_size", str(cfg["batch_size"]),
                  "--max_epochs", str(cfg["max_epochs"]),
-                 "--save"],
+                 "--save",
+                 *( ["--device", cfg["device"]] if "device" in cfg else [] )],
                 check=True,
             )
             results.append({"exp_name": exp_name, "success": True, "error": None})
@@ -49,12 +53,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     CONFIGS = [
-        {"task": "multiclass", "model_type": "mlp", "max_epochs": 10, "batch_size": 64},
-        {"task": "multiclass", "model_type": "cnn", "max_epochs": 10, "batch_size": 32, "device": "cuda"},
-        {"task": "binary",     "model_type": "mlp", "max_epochs": 10, "batch_size": 64},
-        {"task": "binary",     "model_type": "cnn", "max_epochs": 10, "batch_size": 32, "device": "cuda"},
-        {"task": "regression", "model_type": "mlp", "max_epochs": 10, "batch_size": 64},
-        {"task": "regression", "model_type": "cnn", "max_epochs": 10, "batch_size": 32, "device": "cuda"},
+        {"task": "multiclass", "model_type": "mlp", "max_epochs": 10, "batch_size": 32, "device": "cpu"},
+        {"task": "multiclass", "model_type": "cnn", "max_epochs": 10, "batch_size": 32, "device": "gpu"},
+        {"task": "binary",     "model_type": "mlp", "max_epochs": 10, "batch_size": 32, "device": "cpu"},
+        {"task": "binary",     "model_type": "cnn", "max_epochs": 10, "batch_size": 32, "device": "gpu"},
+        {"task": "regression", "model_type": "mlp", "max_epochs": 10, "batch_size": 32, "device": "cpu"},
+        {"task": "regression", "model_type": "cnn", "max_epochs": 10, "batch_size": 32, "device": "gpu"},
     ]
 
     modes = MODES if args.mode == "all" else [args.mode]

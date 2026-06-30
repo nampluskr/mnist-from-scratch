@@ -39,7 +39,7 @@ class Visualizer:
                 title, color = f"true: {labels[i]}", "black"
             else:
                 title, color = "", "black"
-            axes[i].set_title(title, fontsize=8, color=color)
+            axes[i].set_title(title, fontsize=10, color=color)
 
         for j in range(n, len(axes)):
             axes[j].axis("off")

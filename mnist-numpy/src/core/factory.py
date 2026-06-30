@@ -72,6 +72,13 @@ def get_wrapper(task, model_type, optimizer=None, device=None):
     if device in ("cuda", "gpu"):
         import cupy as cp
         xp = cp
+    elif device is None:
+        try:
+            import cupy as cp
+            cp.array([0])
+            xp = cp
+        except Exception:
+            xp = np
     else:
         xp = np
     model = get_model(task, model_type)
