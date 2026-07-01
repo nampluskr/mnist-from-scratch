@@ -12,7 +12,6 @@ PyTorch로 MNIST 분류기를 구현한다.
 ```text
 src/
 ├── core/
-│   ├── common.py
 │   ├── evaluator.py
 │   ├── factory.py
 │   ├── predictor.py

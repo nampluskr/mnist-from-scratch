@@ -10,7 +10,7 @@ if PROJECT_ROOT not in sys.path:
 from config import parse_args, get_experiment
 from src.utils import io
 from src.core.factory import get_dataloader, get_wrapper
-from src.core.common import format_result
+from src.core.trainer import format_result
 from src.core.evaluator import Evaluator
 
 

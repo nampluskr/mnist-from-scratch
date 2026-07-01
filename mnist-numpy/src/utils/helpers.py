@@ -11,7 +11,7 @@ def set_seed(seed):
     np.random.seed(seed)
 
 
-def plot_history(history):
+def show_history(history):
     """Plot training (and optional validation) history curves."""
     train = history.get("train", {})
     valid = history.get("valid", {})
@@ -31,13 +31,3 @@ def plot_history(history):
 
     fig.tight_layout()
     plt.show()
-
-
-def decode_preds(preds, task):
-    """Decode raw model outputs to display labels."""
-    preds = np.asarray(preds)
-    if task == "multiclass":
-        return preds.argmax(axis=1)
-    elif task == "binary":
-        return (preds > 0.5).astype(int).flatten()
-    return preds.flatten()

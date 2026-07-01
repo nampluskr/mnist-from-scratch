@@ -62,7 +62,6 @@ NumPy와 PyTorch로 MNIST 분류기를 구현하는 비교 시리즈이다.
 ```text
 src/
 ├── core/
-│   ├── common.py
 │   ├── evaluator.py
 │   ├── factory.py
 │   ├── predictor.py
@@ -98,7 +97,7 @@ src/
 
 ```python
 def set_seed(seed): ...
-def plot_history(history): ...
+def show_history(history): ...
 ```
 
 > **pytorch** `set_seed` 에 `random`, `torch`, `torch.cuda` 시드 추가
@@ -324,15 +323,6 @@ class Regressor(BaseWrapper):
 
 ### 3.6 `src/core`
 
-**`common.py`**
-
-```python
-def to_batch(x, y=None): ...
-def format_result(result): ...
-```
-
-> **pytorch** `to_batch` 에서 `torch.Tensor` 변환
-
 **`factory.py`**
 
 ```python
@@ -363,6 +353,8 @@ images, labels = get_samples("test", task, model_type, data_dir, num_samples=10,
 **`trainer.py`**
 
 ```python
+def format_result(result): ...
+
 class Trainer:
     def __init__(self, wrapper, output_dir=None): ...
     def train(self, dataloader): ...

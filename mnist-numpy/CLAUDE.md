@@ -12,7 +12,6 @@ activations, layers, losses, optimizers를 모두 수동으로 구현하여 딥�
 ```text
 src/
 ├── core/
-│   ├── common.py
 │   ├── evaluator.py
 │   ├── factory.py
 │   ├── predictor.py

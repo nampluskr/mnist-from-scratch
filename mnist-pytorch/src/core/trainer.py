@@ -1,8 +1,12 @@
 # src/core/trainer.py: Epoch-level training and evaluation loop for model wrappers.
 
 import numpy as np
-from src.core.common import format_result
 from src.utils.io import save_json
+
+
+def format_result(result):
+    """Format a result dict as a space-separated key=value string."""
+    return " ".join(f"{k}={v:.3f}" for k, v in result.items())
 
 
 class Trainer:

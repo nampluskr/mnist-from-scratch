@@ -8,7 +8,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from config import parse_args, get_experiment
-from src.utils.helpers import set_seed, plot_history
+from src.utils.helpers import set_seed, show_history
 from src.utils import io
 from src.core.factory import get_dataloader, get_wrapper
 from src.core.trainer import Trainer
@@ -34,7 +34,7 @@ def main():
         io.save_model(wrapper.model, checkpoint)
         trainer.save(history)
     else:
-        plot_history(history)
+        show_history(history)
 
 
 if __name__ == "__main__":

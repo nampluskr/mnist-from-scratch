@@ -29,7 +29,6 @@
 ```text
 src/
 ├── core/
-│   ├── common.py
 │   ├── evaluator.py
 │   ├── factory.py
 │   ├── predictor.py
